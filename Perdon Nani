@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Disculpa Interactiva</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+    .checkbox {
+      margin-top: 15px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+    .resultado {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eef2ff;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Disculpa 💙</h1>
+
+    <label>Nombre del destinatario</label>
+    <input type="text" id="destinatario" placeholder="Ej. Juan">
+
+    <label>Mensaje de disculpa</label>
+    <textarea id="mensaje" placeholder="Quiero pedirte disculpas por..."></textarea>
+
+    <div class="checkbox">
+      <input type="checkbox" id="responsabilidad">
+      <label for="responsabilidad">Acepto la responsabilidad de mis acciones</label>
+    </div>
+
+    <label>Firma</label>
+    <input type="text" id="firma" placeholder="Tu nombre">
+
+    <button onclick="mostrarDisculpa()">Generar disculpa</button>
+
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    function mostrarDisculpa() {
+      const destinatario = document.getElementById("destinatario").value;
+      const mensaje = document.getElementById("mensaje").value;
+      const firma = document.getElementById("firma").value;
+      const responsable = document.getElementById("responsabilidad").checked;
+
+      if (!destinatario || !mensaje || !firma) {
+        alert("Por favor completa todos los campos 🙏");
+        return;
+      }
+
+      let texto = `<p><strong>Para:</strong> ${destinatario}</p>
+                   <p>${mensaje}</p>`;
+
+      if (responsable) {
+        texto += `<p>Reconozco mis errores y quiero mejorar.</p>`;
+      }
+
+      texto += `<p><strong>Atentamente:</strong><br>${firma}</p>`;
+
+      const resultado = document.getElementById("resultado");
+      resultado.innerHTML = texto;
+      resultado.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
